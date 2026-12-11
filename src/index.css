@@ -140,16 +140,6 @@ section {
   transform: translateY(0);
 }
 
-/* Konami code */
-html.party {
-  animation: party 1.2s linear infinite;
-}
-@keyframes party {
-  to {
-    filter: hue-rotate(360deg);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

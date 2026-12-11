@@ -1,6 +1,3 @@
-import { useAchievements } from '../game/achievements'
-import Hoops from './Hoops'
-import Sketchpad from './Sketchpad'
 import Stat from './Stat'
 import Tilt from './Tilt'
 
@@ -11,17 +8,7 @@ const stats = [
   { value: '∞', label: 'Curiosity' },
 ]
 
-export default function About({ theme }) {
-  const { notify } = useAchievements()
-
-  const toCourt = () => document.getElementById('court')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-  const toSketchpad = () =>
-    document.getElementById('sketchpad')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-  const detroit = () =>
-    notify({ icon: '\u{1F3C0}\u{1F3C8}', label: 'Motor City', text: 'Detroit basketball & football, win or lose' })
-  const hint = () =>
-    notify({ icon: '\u{1F3AE}', label: 'Cheat code', text: '↑ ↑ ↓ ↓ ← → ← → B A' })
-
+export default function About() {
   return (
     <section className="about" id="about">
       <div className="container">
@@ -42,12 +29,8 @@ export default function About({ theme }) {
               and take on challenges that push my skills forward.
             </p>
             <p>
-              When I'm not coding, you'll find me exploring new tech,{' '}
-              <button className="inline-play" onClick={hint}>playing video games</button>,{' '}
-              <button className="inline-play" onClick={toCourt}>shooting hoops</button>,{' '}
-              <button className="inline-play" onClick={toSketchpad}>drawing</button>,
-              watching basketball and football (
-              <button className="inline-play" onClick={detroit}>Detroit fan</button>),
+              When I'm not coding, you'll find me exploring new tech, playing video games,
+              shooting hoops, drawing, watching basketball and football (Detroit fan),
               or working on personal projects that spark my curiosity.
             </p>
           </div>
@@ -59,10 +42,6 @@ export default function About({ theme }) {
               </Tilt>
             ))}
           </div>
-        </div>
-        <div className="playground">
-          <Hoops theme={theme} />
-          <Sketchpad theme={theme} />
         </div>
       </div>
     </section>

@@ -1,5 +1,4 @@
 import { useState, useEffect, useRef } from 'react'
-import { ACHIEVEMENTS, useAchievements } from '../game/achievements'
 
 const navItems = [
   { label: 'Home', href: '#home' },
@@ -10,13 +9,10 @@ const navItems = [
 ]
 
 export default function Navbar({ theme, onTheme }) {
-  const { unlocked, reset } = useAchievements()
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
-  const [trophiesOpen, setTrophiesOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
   const progressRef = useRef(null)
-  const trophyRef = useRef(null)
 
   useEffect(() => {
     const onScroll = () => {
@@ -41,19 +37,6 @@ export default function Navbar({ theme, onTheme }) {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  useEffect(() => {
-    if (!trophiesOpen) return
-    const close = (e) => {
-      if (e.type === 'keydown' ? e.key === 'Escape' : !trophyRef.current?.contains(e.target)) setTrophiesOpen(false)
-    }
-    document.addEventListener('pointerdown', close)
-    document.addEventListener('keydown', close)
-    return () => {
-      document.removeEventListener('pointerdown', close)
-      document.removeEventListener('keydown', close)
-    }
-  }, [trophiesOpen])
-
   const night = theme === 'night'
 
   return (
@@ -77,38 +60,6 @@ export default function Navbar({ theme, onTheme }) {
           ))}
         </ul>
         <div className="nav-tools">
-          <div className="trophies" ref={trophyRef}>
-            <button
-              className="trophy-btn"
-              onClick={() => setTrophiesOpen((o) => !o)}
-              aria-expanded={trophiesOpen}
-              aria-label={`Achievements: ${unlocked.length} of ${ACHIEVEMENTS.length} unlocked`}
-            >
-              {'\u{1F3C6}'} <span>{unlocked.length}/{ACHIEVEMENTS.length}</span>
-            </button>
-            {trophiesOpen && (
-              <div className="trophy-panel">
-                <p className="trophy-heading">Achievements</p>
-                <ul>
-                  {ACHIEVEMENTS.map((a) => {
-                    const got = unlocked.includes(a.id)
-                    return (
-                      <li key={a.id} className={got ? 'got' : ''}>
-                        <span className="trophy-icon">{got ? a.icon : '\u{1F512}'}</span>
-                        <span>
-                          <b>{got ? a.title : '???'}</b>
-                          <small>{a.hint}</small>
-                        </span>
-                      </li>
-                    )
-                  })}
-                </ul>
-                {unlocked.length > 0 && (
-                  <button className="trophy-reset" onClick={reset}>Reset progress</button>
-                )}
-              </div>
-            )}
-          </div>
           <button
             className="theme-switch"
             role="switch"

@@ -1,9 +1,7 @@
 import { projects, allTags } from '../data/projects'
-import { useAchievements } from '../game/achievements'
 import Tilt from './Tilt'
 
 export default function Projects({ filter, onFilter }) {
-  const { unlock } = useAchievements()
   const shown = filter ? projects.filter((p) => p.tags.includes(filter)) : projects
 
   return (
@@ -34,7 +32,23 @@ export default function Projects({ filter, onFilter }) {
         </div>
         <div className="projects-grid" key={filter || 'all'}>
           {shown.map((project, i) => (
-            <Tilt className="project-card" key={project.title} style={{ '--i': i }}>
+            <Tilt
+              className={`project-card ${project.image ? 'featured' : ''}`}
+              key={project.title}
+              style={{ '--i': i }}
+              max={project.image ? 4 : 7}
+            >
+              {project.image && (
+                <div className="project-shot">
+                  <img
+                    src={project.image}
+                    alt={`Screenshot of ${project.title}`}
+                    width="1280"
+                    height="800"
+                    loading="lazy"
+                  />
+                </div>
+              )}
               <div className="project-header">
                 <div className="project-icon">{project.icon}</div>
                 <span className="project-no">{String(projects.indexOf(project) + 1).padStart(2, '0')}</span>
@@ -45,7 +59,6 @@ export default function Projects({ filter, onFilter }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="project-live"
-                      onClick={() => unlock('project')}
                     >
                       <span className="live-dot" /> Live
                     </a>
@@ -57,7 +70,6 @@ export default function Projects({ filter, onFilter }) {
                     title="View on GitHub"
                     aria-label={`View ${project.title} on GitHub`}
                     className="project-open"
-                    onClick={() => unlock('project')}
                   >
                     &#x2197;
                   </a>

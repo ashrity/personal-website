@@ -1,3 +1,6 @@
+import statifyShot from '../assets/projects/statify.webp'
+import onedigestShot from '../assets/projects/onedigest.webp'
+
 export const projects = [
   {
     title: 'Statify',
@@ -6,6 +9,7 @@ export const projects = [
     tags: ['Python', 'Next.js', 'NFL Data'],
     github: 'https://github.com/ashrity/statify',
     live: 'https://ashrity.github.io/statify/',
+    image: statifyShot,
     icon: '\u{1F3C8}',
   },
   {
@@ -15,6 +19,7 @@ export const projects = [
     tags: ['TypeScript', 'Next.js', 'AI'],
     github: 'https://github.com/ashrity/digesthub',
     live: 'https://onedigest.vercel.app',
+    image: onedigestShot,
     icon: '\u{1F4F0}',
   },
   {
