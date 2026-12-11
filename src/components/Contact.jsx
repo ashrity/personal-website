@@ -3,10 +3,12 @@ export default function Contact() {
     <section className="contact" id="contact">
       <div className="container">
         <p className="section-label fade-in">Contact</p>
-        <h2 className="section-title fade-in">Let's connect</h2>
+        <h2 className="section-title fade-in">
+          Let's <span className="handwritten">chat</span>
+        </h2>
         <p className="section-subtitle fade-in">
-          Interested in working together or just want to say hello?
-          Feel free to reach out through any of the platforms below.
+          Whether you've got a project idea, a question, or just want to talk tech —
+          I'm always down to connect.
         </p>
         <div className="contact-links fade-in">
           <a
@@ -29,6 +31,9 @@ export default function Contact() {
             LinkedIn
           </a>
         </div>
+        <p className="contact-note fade-in">
+          I promise I don't bite. Usually respond within a day or two!
+        </p>
       </div>
     </section>
   )

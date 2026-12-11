@@ -1,25 +1,49 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-
 :root {
-  --bg-primary: #0a0a0b;
-  --bg-secondary: #111113;
-  --bg-card: #18181b;
-  --bg-card-hover: #1f1f23;
-  --text-primary: #fafafa;
-  --text-secondary: #a1a1aa;
-  --text-muted: #71717a;
-  --accent: #6366f1;
-  --accent-light: #818cf8;
-  --accent-glow: rgba(99, 102, 241, 0.15);
-  --border: #27272a;
-  --border-light: #3f3f46;
-  --gradient-1: linear-gradient(135deg, #6366f1, #8b5cf6, #a78bfa);
-  --gradient-2: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
-  --radius: 12px;
-  --radius-lg: 20px;
-  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --bg: #f4f9ff;
+  --bg-alt: #e8f2fd;
+  --card: #ffffff;
+  --text: #14213d;
+  --text-2: #4a5878;
+  --muted: #7f8dab;
+  --accent: #3b6ef5;
+  --accent-2: #16a5c4;
+  --warm: #f0653f;
+  --border: #d5e3f5;
+  --hero-sky: linear-gradient(180deg, #a9d4ff 0%, #d9ecff 55%, #f4f9ff 100%);
+  --gradient: linear-gradient(120deg, #3b6ef5, #16a5c4);
+  --radius: 18px;
+  --shadow: 0 10px 30px rgba(40, 80, 150, 0.1);
+  --shadow-hover: 0 18px 44px rgba(40, 80, 150, 0.18);
+  --nav-bg: rgba(244, 249, 255, 0.8);
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-heading: 'Space Grotesk', 'Inter', sans-serif;
+  --font-handwritten: 'Caveat', cursive;
+  --font-label: 'Space Grotesk', 'Inter', sans-serif;
+  --label-size: 0.8rem;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  color-scheme: light;
+}
+
+[data-theme='night'] {
+  --bg: #0a0a18;
+  --bg-alt: #0f0f26;
+  --card: #15153a;
+  --text: #eef0ff;
+  --text-2: #adb1dc;
+  --muted: #7377a6;
+  --accent: #8f73ff;
+  --accent-2: #3df5c8;
+  --warm: #ff5fa2;
+  --border: #2b2b63;
+  --hero-sky: linear-gradient(180deg, #05050f 0%, #0d0b2a 60%, #0a0a18 100%);
+  --gradient: linear-gradient(120deg, #3df5c8, #8f73ff 60%, #ff5fa2);
+  --radius: 6px;
+  --shadow: 5px 5px 0 #2b2b63;
+  --shadow-hover: 7px 7px 0 var(--accent);
+  --nav-bg: rgba(10, 10, 24, 0.82);
+  --font-label: 'Press Start 2P', monospace;
+  --label-size: 0.62rem;
+  color-scheme: dark;
 }
 
 * {
@@ -30,28 +54,20 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 64px;
   scrollbar-width: thin;
-  scrollbar-color: var(--border-light) transparent;
+  scrollbar-color: var(--border) transparent;
 }
 
 body {
   font-family: var(--font-body);
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
+  background-color: var(--bg);
+  color: var(--text);
   line-height: 1.6;
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: var(--border-light);
-  border-radius: 3px;
+  transition: background-color 0.5s ease, color 0.5s ease;
 }
 
 a {
@@ -59,16 +75,17 @@ a {
   text-decoration: none;
 }
 
-img {
-  max-width: 100%;
-  display: block;
-}
-
 button {
-  font-family: var(--font-body);
+  font: inherit;
+  color: inherit;
   cursor: pointer;
   border: none;
   background: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 3px;
 }
 
 section {
@@ -82,32 +99,37 @@ section {
 }
 
 .section-label {
-  font-family: var(--font-heading);
-  font-size: 0.8rem;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
   font-weight: 600;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--accent-light);
+  color: var(--accent);
   margin-bottom: 12px;
 }
 
 .section-title {
   font-family: var(--font-heading);
-  font-size: 2.2rem;
+  font-size: clamp(1.8rem, 4vw, 2.3rem);
   font-weight: 700;
-  color: var(--text-primary);
   margin-bottom: 16px;
   line-height: 1.2;
+  text-wrap: balance;
 }
 
 .section-subtitle {
   font-size: 1.05rem;
-  color: var(--text-secondary);
+  color: var(--text-2);
   max-width: 560px;
   line-height: 1.7;
 }
 
-/* Fade-in animation */
+.handwritten {
+  font-family: var(--font-handwritten);
+  font-size: 1.4em;
+  color: var(--warm);
+}
+
 .fade-in {
   opacity: 0;
   transform: translateY(24px);
@@ -116,4 +138,30 @@ section {
 .fade-in.visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Konami code */
+html.party {
+  animation: party 1.2s linear infinite;
+}
+@keyframes party {
+  to {
+    filter: hue-rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+  .fade-in {
+    opacity: 1;
+    transform: none;
+  }
 }

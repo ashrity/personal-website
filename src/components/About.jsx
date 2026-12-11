@@ -1,4 +1,22 @@
-export default function About() {
+import { useAchievements } from '../game/achievements'
+import Hoops from './Hoops'
+import Stat from './Stat'
+import Tilt from './Tilt'
+
+const stats = [
+  { value: '8+', label: 'Years Coding' },
+  { value: 'Multitude', label: 'of Technologies' },
+  { value: '3+', label: 'Professional Software Developer' },
+  { value: '∞', label: 'Curiosity' },
+]
+
+export default function About({ theme }) {
+  const { notify } = useAchievements()
+
+  const toCourt = () => document.getElementById('court')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  const hint = () =>
+    notify({ icon: '\u{1F3AE}', label: 'Cheat code', text: '↑ ↑ ↓ ↓ ← → ← → B A' })
+
   return (
     <section className="about" id="about">
       <div className="container">
@@ -7,39 +25,34 @@ export default function About() {
         <div className="about-grid">
           <div className="about-text fade-in">
             <p>
-              I'm Ashrit Yerukola, a software developer with a passion for creating
-              engaging digital experiences. From 2D platformers in Unity to full-stack
-              web applications, I enjoy exploring different areas of technology.
+              I'm Ashrit Yerukola, a software developer with an interest in immerging
+              technologies and creativity. I've dabbled in building simple video games,
+              to merging my passion for fitness into applications,
+              to gaining experience working in the cloud at my day job.
             </p>
             <p>
-              I have experience working with JavaScript, C#, Python, and various
+              I have experience working mostly in AWS Cloud as apart of my day job. I also have experience
+              with JavaScript, C#, Python, and various
               frameworks and tools. I'm always eager to learn new technologies
               and take on challenges that push my skills forward.
             </p>
             <p>
-              When I'm not coding, you'll find me exploring new tech, gaming,
+              When I'm not coding, you'll find me exploring new tech,{' '}
+              <button className="inline-play" onClick={hint}>playing video games</button>,{' '}
+              <button className="inline-play" onClick={toCourt}>shooting hoops</button>{' '}
               or working on personal projects that spark my curiosity.
             </p>
           </div>
           <div className="about-stats fade-in">
-            <div className="stat-card">
-              <div className="stat-number">7+</div>
-              <div className="stat-label">Projects Built</div>
-            </div>
-            <div className="stat-card">
-              <div className="stat-number">4+</div>
-              <div className="stat-label">Technologies</div>
-            </div>
-            <div className="stat-card">
-              <div className="stat-number">5+</div>
-              <div className="stat-label">Years Coding</div>
-            </div>
-            <div className="stat-card">
-              <div className="stat-number">&infin;</div>
-              <div className="stat-label">Curiosity</div>
-            </div>
+            {stats.map((stat) => (
+              <Tilt className="stat-card" key={stat.label} max={12}>
+                <Stat value={stat.value} />
+                <div className="stat-label">{stat.label}</div>
+              </Tilt>
+            ))}
           </div>
         </div>
+        <Hoops theme={theme} />
       </div>
     </section>
   )

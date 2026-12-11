@@ -1,83 +1,52 @@
-const projects = [
-  {
-    title: 'Pixel Ninja',
-    description:
-      'A 2D platformer game built with Unity featuring pixel art visuals, smooth controls, and engaging level design.',
-    tags: ['C#', 'Unity', 'Game Dev'],
-    github: 'https://github.com/ashrity/Unity-2D-Platformer---Pixel-Ninja',
-    icon: '\u{1F3AE}',
-  },
-  {
-    title: '3D Car Racing',
-    description:
-      'A 3D car racing game developed in Unity with realistic physics, track design, and immersive gameplay mechanics.',
-    tags: ['C#', 'Unity', '3D'],
-    github: 'https://github.com/ashrity/Unity-Car-Game',
-    icon: '\u{1F3CE}\uFE0F',
-  },
-  {
-    title: 'Autoverse',
-    description:
-      'A JavaScript-based project exploring creative concepts and interactive web experiences.',
-    tags: ['JavaScript', 'Web'],
-    github: 'https://github.com/ashrity/autoverse',
-    icon: '\u{1F680}',
-  },
-  {
-    title: 'Ashletics',
-    description:
-      'A web application built with JavaScript, designed around athletics and fitness tracking concepts.',
-    tags: ['JavaScript', 'Web App'],
-    github: 'https://github.com/ashrity/Ashletics',
-    icon: '\u{1F3C3}',
-  },
-  {
-    title: 'Weather App',
-    description:
-      'A mobile weather application that provides real-time weather data with a clean, intuitive interface.',
-    tags: ['JavaScript', 'Mobile', 'API'],
-    github: 'https://github.com/ashrity/Mobile-Weather-App',
-    icon: '\u{26C5}',
-  },
-  {
-    title: 'Tic Tac Toe',
-    description:
-      'A classic Tic Tac Toe game with a polished UI, built as a JavaScript project showcasing front-end fundamentals.',
-    tags: ['JavaScript', 'Game'],
-    github: 'https://github.com/ashrity/TicTacToeProject_AshritYerukola',
-    icon: '\u{274E}',
-  },
-  {
-    title: 'Car Dealership System',
-    description:
-      'A management system for car dealerships, handling inventory, transactions, and customer data.',
-    tags: ['Software Design'],
-    github: 'https://github.com/ashrity/CarDealershipSystem',
-    icon: '\u{1F697}',
-  },
-]
+import { projects, allTags } from '../data/projects'
+import { useAchievements } from '../game/achievements'
+import Tilt from './Tilt'
 
-export default function Projects() {
+export default function Projects({ filter, onFilter }) {
+  const { unlock } = useAchievements()
+  const shown = filter ? projects.filter((p) => p.tags.includes(filter)) : projects
+
   return (
     <section className="projects" id="projects">
       <div className="container">
         <p className="section-label fade-in">Projects</p>
-        <h2 className="section-title fade-in">Things I've built</h2>
+        <h2 className="section-title fade-in">
+          Stuff I've <span className="handwritten">actually built</span>
+        </h2>
         <p className="section-subtitle fade-in">
-          A collection of projects spanning game development, web applications,
-          and software systems.
+          From games to web apps — here's a look at what happens when I get an idea
+          and can't let it go.
         </p>
-        <div className="projects-grid">
-          {projects.map((project) => (
-            <div className="project-card fade-in" key={project.title}>
+        <div className="filters fade-in" role="group" aria-label="Filter projects by tag">
+          <button className={`chip ${!filter ? 'on' : ''}`} aria-pressed={!filter} onClick={() => onFilter(null)}>
+            All <span className="chip-count">{projects.length}</span>
+          </button>
+          {allTags.map((tag) => (
+            <button
+              key={tag}
+              className={`chip ${filter === tag ? 'on' : ''}`}
+              aria-pressed={filter === tag}
+              onClick={() => onFilter(filter === tag ? null : tag)}
+            >
+              {tag}
+            </button>
+          ))}
+        </div>
+        <div className="projects-grid" key={filter || 'all'}>
+          {shown.map((project, i) => (
+            <Tilt className="project-card" key={project.title} style={{ '--i': i }}>
               <div className="project-header">
                 <div className="project-icon">{project.icon}</div>
+                <span className="project-no">{String(projects.indexOf(project) + 1).padStart(2, '0')}</span>
                 <div className="project-links">
                   <a
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
                     title="View on GitHub"
+                    aria-label={`View ${project.title} on GitHub`}
+                    className="project-open"
+                    onClick={() => unlock('project')}
                   >
                     &#x2197;
                   </a>
@@ -87,10 +56,16 @@ export default function Projects() {
               <p>{project.description}</p>
               <div className="project-tags">
                 {project.tags.map((tag) => (
-                  <span className="tag" key={tag}>{tag}</span>
+                  <button
+                    className={`tag ${filter === tag ? 'on' : ''}`}
+                    key={tag}
+                    onClick={() => onFilter(filter === tag ? null : tag)}
+                  >
+                    {tag}
+                  </button>
                 ))}
               </div>
-            </div>
+            </Tilt>
           ))}
         </div>
       </div>
