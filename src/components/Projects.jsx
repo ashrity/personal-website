@@ -1,4 +1,5 @@
 import { projects, allTags } from '../data/projects'
+import Demo from './Demo'
 import Tilt from './Tilt'
 
 export default function Projects({ filter, onFilter }) {
@@ -33,22 +34,13 @@ export default function Projects({ filter, onFilter }) {
         <div className="projects-grid" key={filter || 'all'}>
           {shown.map((project, i) => (
             <Tilt
-              className={`project-card ${project.image ? 'featured' : ''}`}
+              className={`project-card ${project.demo ? 'featured' : ''}`}
               key={project.title}
               style={{ '--i': i }}
-              max={project.image ? 4 : 7}
+              max={project.demo ? 1.5 : 7}
             >
-              {project.image && (
-                <div className="project-shot">
-                  <img
-                    src={project.image}
-                    alt={`Screenshot of ${project.title}`}
-                    width="1280"
-                    height="800"
-                    loading="lazy"
-                  />
-                </div>
-              )}
+              {project.demo && <Demo {...project.demo} title={project.title} />}
+              <div className="project-body">
               <div className="project-header">
                 <div className="project-icon">{project.icon}</div>
                 <span className="project-no">{String(projects.indexOf(project) + 1).padStart(2, '0')}</span>
@@ -87,6 +79,7 @@ export default function Projects({ filter, onFilter }) {
                     {tag}
                   </button>
                 ))}
+              </div>
               </div>
             </Tilt>
           ))}
