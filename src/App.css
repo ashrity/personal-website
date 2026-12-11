@@ -502,26 +502,71 @@
   color: var(--text-2);
 }
 
-/* ===== HOOPS ===== */
-.hoops {
+/* ===== PLAYGROUND (hoops + sketchpad) ===== */
+.playground {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 22px;
   margin-top: 48px;
+}
+.play-card {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   overflow: hidden;
 }
-.hoops-bar {
+.play-bar {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: 8px 20px;
-  padding: 14px 20px;
+  min-height: 52px;
+  padding: 10px 20px;
   border-bottom: 1px dashed var(--border);
   font-size: 0.9rem;
 }
-.hoops-title {
+.play-title {
   font-weight: 600;
+}
+.sketch-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ink {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--card);
+  box-shadow: 0 0 0 1px var(--border);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.ink:hover,
+.ink.on {
+  transform: scale(1.2);
+}
+.ink.on {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.sketch-clear {
+  margin-left: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.sketch-clear:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+.sketch-canvas {
+  display: block;
+  width: 100%;
+  touch-action: none;
+  cursor: crosshair;
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 18px 18px;
 }
 .hoops-stats {
   display: flex;
@@ -638,6 +683,35 @@
 }
 .project-links {
   margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.project-live {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all var(--transition);
+}
+.project-live:hover {
+  border-color: var(--accent-2);
+  color: var(--accent-2);
+  transform: translateY(-2px);
+}
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+  animation: breathe 2s ease-in-out infinite;
 }
 .project-open {
   display: grid;
@@ -906,6 +980,9 @@
   .about-grid {
     grid-template-columns: 1fr;
     gap: 32px;
+  }
+  .playground {
+    grid-template-columns: 1fr;
   }
   .hero-orb {
     top: 11%;

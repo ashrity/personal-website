@@ -26,12 +26,8 @@ const skillCategories = [
 // skills that map onto a project tag become shortcuts into the filtered project list
 const skillToTag = {
   JavaScript: 'JavaScript',
-  'C#': 'C#',
-  Unity: 'Unity',
-  'Unity Engine': 'Unity',
-  '2D Platformers': 'Game Dev',
-  '3D Games': '3D',
-  'Game Physics': '3D',
+  Python: 'Python',
+  React: 'React',
   'REST APIs': 'API',
 }
 
@@ -56,7 +52,8 @@ export default function Skills({ filter, onPick }) {
               <div className="skill-list">
                 {category.skills.map((skill) => {
                   const tag = skillToTag[skill]
-                  if (!tag) {
+                  const n = tag ? countFor(tag) : 0
+                  if (!n) {
                     return (
                       <div className="skill-item" key={skill}>
                         <span className="skill-dot" />
@@ -64,7 +61,6 @@ export default function Skills({ filter, onPick }) {
                       </div>
                     )
                   }
-                  const n = countFor(tag)
                   return (
                     <button
                       className={`skill-item skill-link ${filter === tag ? 'on' : ''}`}

@@ -39,6 +39,17 @@ export default function Projects({ filter, onFilter }) {
                 <div className="project-icon">{project.icon}</div>
                 <span className="project-no">{String(projects.indexOf(project) + 1).padStart(2, '0')}</span>
                 <div className="project-links">
+                  {project.live && (
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="project-live"
+                      onClick={() => unlock('project')}
+                    >
+                      <span className="live-dot" /> Live
+                    </a>
+                  )}
                   <a
                     href={project.github}
                     target="_blank"

@@ -356,9 +356,9 @@ export default function Hoops({ theme }) {
   }, [unlock])
 
   return (
-    <div className="hoops fade-in" id="court">
-      <div className="hoops-bar">
-        <span className="hoops-title">{'\u{1F3C0}'} Pull back anywhere, let go to shoot</span>
+    <div className="play-card hoops fade-in" id="court">
+      <div className="play-bar">
+        <span className="play-title">{'\u{1F3C0}'} Pull back anywhere, let go to shoot</span>
         <span className="hoops-stats">
           <span>Score <b>{score}</b></span>
           <span>Streak <b>{streak}</b></span>
